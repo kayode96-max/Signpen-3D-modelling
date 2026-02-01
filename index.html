@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignPen 3D - Interactive T-Shirt Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app-container">
+  <!-- 3D Viewer -->
+  <div class="viewer">
+    <canvas id="shirtCanvas"></canvas>
+    <!-- Loader -->
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <p>Loading 3D Model...</p>
+    </div>
+    <!-- Error Message -->
+    <div id="error" class="error-message" style="display: none;"></div>
+    <!-- Instructions Overlay -->
+    <div class="instructions">
+      <h3>✨ Click "Add Text" or "Add Logo" | 👆 Click shirt to sign</h3>
+      <p>Rotate: Left Mouse | Zoom: Scroll Wheel</p>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <div class="panel-header">
+      <h1>SignPen 3D</h1>
+      <p>Customize your T-shirt</p>
+    </div>
+    <div class="panel-section">
+      <h3>Add Items</h3>
+      <div class="button-group">
+        <button id="addTextBtn" class="btn btn-primary">
+          <span>✏️</span> Add Text
+        </button>
+        <button id="addLogoBtn" class="btn btn-primary">
+          <span>🎯</span> Add Logo
+        </button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <h3>Controls</h3>
+      <div class="button-group">
+        <button id="undoBtn" class="btn btn-secondary">
+          <span>↶</span> Undo Last
+        </button>
+        <button id="clearAllBtn" class="btn btn-danger">
+          <span>✕</span> Clear All
+        </button>
+      </div>
+    </div>
+    <div class="panel-section">
+      <h3>Export</h3>
+      <div class="button-group">
+        <button id="screenshotBtn" class="btn btn-primary">
+          <span>📷</span> Screenshot
+        </button>
+        <button id="downloadBtn" class="btn btn-primary">
+          <span>⬇</span> Download Texture
+        </button>
+      </div>
+    </div>
+    <div class="panel-section tips">
+      <h3>Tips</h3>
+      <ul>
+        <li>Click "Add Text" to add text to the middle</li>
+        <li>Click "Add Logo" to add logo to chest</li>
+        <li>Click on the shirt to add signatures</li>
+        <li>Each item stays exactly where placed</li>
+        <li>Use Undo to remove the last item</li>
+        <li>Rotate the model to view different areas</li>
+      </ul>
+    </div>
+    <div class="panel-footer">
+      <p>Built with Three.js & WebGL</p>
+    </div>
+  </div>
+</div>
+
+<script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.152.2/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.152.2/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
